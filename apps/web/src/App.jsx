@@ -20,6 +20,7 @@ const FAQPage = React.lazy(() => import('@/pages/FAQPage.jsx'));
 const ComparisonPage = React.lazy(() => import('@/pages/ComparisonPage.jsx'));
 const QuoteRequestPage = React.lazy(() => import('@/pages/QuoteRequestPage.jsx'));
 const ThankYouPage = React.lazy(() => import('@/pages/ThankYouPage.jsx'));
+const BookPage = React.lazy(() => import('@/pages/BookPage.jsx'));
 const SpringSpecialPage = React.lazy(() => import('@/pages/SpringSpecialPage.jsx'));
 const FirstScoopFreePage = React.lazy(() => import('@/pages/FirstScoopFreePage.jsx'));
 const PrivacyPolicyPage = React.lazy(() => import('@/pages/PrivacyPolicyPage.jsx'));
@@ -136,6 +137,7 @@ export function AppRoutes() {
           <Route path="/comparison" element={<ComparisonPage />} />
           <Route path="/quote" element={<QuoteRequestPage />} />
           <Route path="/thank-you" element={<ThankYouPage />} />
+          <Route path="/book" element={<BookPage />} />
           <Route path="/spring-special" element={<SpringSpecialPage />} />
           <Route path="/1st-scoop-free" element={<FirstScoopFreePage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

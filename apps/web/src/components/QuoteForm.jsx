@@ -92,10 +92,6 @@ const WEBHOOK_URL =
   import.meta.env.VITE_QUOTE_WEBHOOK_URL ||
   'https://hook.us2.make.com/qstmqg51xqw9rdqddepjn5fraipn18gg';
 
-const JOBBER_ZAPIER_URL =
-  import.meta.env.VITE_JOBBER_ZAPIER_URL ||
-  'https://hooks.zapier.com/hooks/catch/3191509/461m50z/';
-
 const PRICING = {
   'weekly': { base: 20, extra: 2, cadence: '/ visit', note: 'weekly service' },
   'twice-weekly': { base: 18, extra: 1, cadence: '/ visit', note: 'twice-weekly service' },
@@ -260,22 +256,13 @@ const QuoteForm = ({ source = 'scoopyavl.com/quote' }) => {
       page_url: typeof window !== 'undefined' ? window.location.href : '',
       event_id: leadEventId, event_name: 'Lead', fbp: getFbp(), fbc: getFbc(),
     };
-    // Zapier catch hooks reject the JSON CORS preflight from browsers, so the
-    // Jobber hook is posted as no-cors form-encoded data instead of JSON.
     const postJson = (url) => fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(readyPayload),
     });
-    const postForm = (url) => fetch(url, {
-      method: 'POST',
-      mode: 'no-cors',
-      body: new URLSearchParams(
-        Object.fromEntries(Object.entries(readyPayload).map(([k, val]) => [k, String(val)]))
-      ),
-    });
     try {
-      await Promise.allSettled([postJson(WEBHOOK_URL), postForm(JOBBER_ZAPIER_URL)]);
+      await postJson(WEBHOOK_URL);
     } catch (error) { console.error(error); }
     // Final conversion step: Meta needs Lead here to attribute the ad click.
     const leadValue = quote && quote.price ? quote.price : undefined;
@@ -285,6 +272,22 @@ const QuoteForm = ({ source = 'scoopyavl.com/quote' }) => {
     if (typeof window !== 'undefined') {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'quote_form_submit', value: leadValue || 25, currency: 'USD' });
+    }
+    // Priced plans pick their first visit (Tuesday or Friday) on /book, which creates the
+    // job in Tony's Jobber. Custom quotes still go to the thank-you page.
+    const BOOKABLE_PLAN = { weekly: 'weekly', biweekly: 'biweekly', onetime: 'onetime', 'twice-weekly': 'twiceweekly' };
+    const plan = BOOKABLE_PLAN[v.serviceType];
+    if (plan && quote && quote.price) {
+      const parts = String(v.name || '').trim().split(/\s+/);
+      const webLead = {
+        first_name: parts[0] || '', last_name: parts.slice(1).join(' '),
+        email: v.email, phone: v.phone, plan, dogs: parseInt(v.numberOfDogs, 10) || 1,
+        zip: v.serviceZipCode, price: quote.price - (takeAway ? 5 : 0), take_away: takeAway,
+        street: sanitizedStreetAddress.trim(), lead_ref: leadEventId,
+      };
+      try { sessionStorage.setItem('scoopy_avl_web_lead', JSON.stringify(webLead)); } catch { /* private mode */ }
+      navigate('/book?src=web', { state: { webLead } });
+      return;
     }
     navigate('/thank-you');
   };
@@ -423,7 +426,7 @@ const QuoteForm = ({ source = 'scoopyavl.com/quote' }) => {
               }
             }}
           >
-            <Button onClick={requestStart} disabled={!isAddressValid} className="w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 active:scale-[0.98] h-12 text-base disabled:opacity-50 disabled:cursor-not-allowed">Request my start date</Button>
+            <Button onClick={requestStart} disabled={!isAddressValid} className="w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 active:scale-[0.98] h-12 text-base disabled:opacity-50 disabled:cursor-not-allowed">Pick my start date</Button>
           </div>
         <button type="button" onClick={() => setQuote(null)} className="w-full text-sm text-muted-foreground hover:text-foreground transition-colors">Back to edit my details</button>
       </div>

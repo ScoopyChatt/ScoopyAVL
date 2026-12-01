@@ -20,6 +20,7 @@ const PAGES = [
   '/about',
   '/apartment-dog-park-cleaning-asheville',
   '/blog',
+  '/book',
   '/comparison',
   '/dog-park-guide',
   '/dog-poop-removal-asheville',
