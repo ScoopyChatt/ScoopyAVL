@@ -139,6 +139,13 @@ export const seoMetadata = {
     canonical: `${CANONICAL_BASE_URL}/terms-of-service`,
     ogType: "website"
   },
+  "/book": {
+    title: "Book Your First Visit | Scoopy Doo AVL",
+    description: "Pick your first visit date for Scoopy Doo AVL pet waste removal.",
+    canonical: `${CANONICAL_BASE_URL}/book`,
+    ogType: "website",
+    noindex: true
+  },
   "/thank-you": {
     title: "Thank You | Scoopy Doo",
     description: "Thank you for contacting Scoopy Doo. We have received your request and will be in touch shortly.",
