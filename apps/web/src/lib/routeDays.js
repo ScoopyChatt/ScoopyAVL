@@ -4,8 +4,7 @@
 // Weekly / every-other-week / one-time customers stay on the day they start; twice-weekly
 // customers get Tuesday and Friday, and can start on either.
 export const SERVICE_ZIPS = [
-  '28801', '28802', '28803', '28804', '28805', '28806', '28810', '28813', '28814', '28815', '28816',
-  '28704', '28715', '28732', '28711', '28778', '28787', '28730', '28759', '28757', '28701', '28791', '28792',
+  '28704', '28732', '28803', '28801', '28805', '28806', '28730', '28759', '28758', '28742', '28731', '28791', '28792',
 ];
 export const SERVICE_DAYS = ['TU', 'FR'];
 
