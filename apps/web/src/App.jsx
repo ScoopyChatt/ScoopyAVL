@@ -21,7 +21,6 @@ const ComparisonPage = React.lazy(() => import('@/pages/ComparisonPage.jsx'));
 const QuoteRequestPage = React.lazy(() => import('@/pages/QuoteRequestPage.jsx'));
 const ThankYouPage = React.lazy(() => import('@/pages/ThankYouPage.jsx'));
 const BookPage = React.lazy(() => import('@/pages/BookPage.jsx'));
-const SpringSpecialPage = React.lazy(() => import('@/pages/SpringSpecialPage.jsx'));
 const FirstScoopFreePage = React.lazy(() => import('@/pages/FirstScoopFreePage.jsx'));
 const PrivacyPolicyPage = React.lazy(() => import('@/pages/PrivacyPolicyPage.jsx'));
 const TermsOfServicePage = React.lazy(() => import('@/pages/TermsOfServicePage.jsx'));
@@ -61,7 +60,6 @@ const SpringPetCareChecklist = React.lazy(() => import('@/pages/blog/SpringPetCa
 const ProfessionalWasteRemovalBenefits = React.lazy(() => import('@/pages/blog/BlogArticle1_ProfessionalWasteRemovalBenefits.jsx'));
 const SeasonalPetCareTips = React.lazy(() => import('@/pages/blog/BlogArticle2_SeasonalPetCareTips.jsx'));
 const HealthBenefitsYardCleanup = React.lazy(() => import('@/pages/blog/BlogArticle3_HealthBenefitsYardCleanup.jsx'));
-const CustomerSuccessStories = React.lazy(() => import('@/pages/blog/BlogArticle4_CustomerSuccessStories.jsx'));
 const DIYVsProfessional = React.lazy(() => import('@/pages/blog/BlogArticle5_DIYVsProfessional.jsx'));
 const LawnHealthAndPetWaste = React.lazy(() => import('@/pages/blog/BlogArticle6_LawnHealthAndPetWaste.jsx'));
 const HealthRisksOfPetWaste = React.lazy(() => import('@/pages/blog/BlogArticle7_HealthRisksOfPetWaste.jsx'));
@@ -138,7 +136,6 @@ export function AppRoutes() {
           <Route path="/quote" element={<QuoteRequestPage />} />
           <Route path="/thank-you" element={<ThankYouPage />} />
           <Route path="/book" element={<BookPage />} />
-          <Route path="/spring-special" element={<SpringSpecialPage />} />
           <Route path="/1st-scoop-free" element={<FirstScoopFreePage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-service" element={<TermsOfServicePage />} />
@@ -178,7 +175,6 @@ export function AppRoutes() {
           <Route path="/blog/professional-waste-removal-benefits" element={<ProfessionalWasteRemovalBenefits />} />
           <Route path="/blog/seasonal-pet-care-tips" element={<SeasonalPetCareTips />} />
           <Route path="/blog/health-benefits-yard-cleanup" element={<HealthBenefitsYardCleanup />} />
-          <Route path="/blog/customer-success-stories" element={<CustomerSuccessStories />} />
           <Route path="/blog/diy-vs-professional" element={<DIYVsProfessional />} />
           <Route path="/blog/lawn-health-and-pet-waste" element={<LawnHealthAndPetWaste />} />
           <Route path="/blog/health-risks-of-pet-waste" element={<HealthRisksOfPetWaste />} />

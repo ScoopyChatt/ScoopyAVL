@@ -31,7 +31,6 @@ const PAGES = [
   '/quote',
   '/service-areas',
   '/services',
-  '/spring-special',
   '/terms-of-service',
   '/yard-cleanup-asheville',
 ];
@@ -63,7 +62,6 @@ const BLOG_POSTS = [
   'best-pooper-scooper-services-asheville',
   'black-mountain',
   'commercial-pet-waste-removal-asheville',
-  'customer-success-stories',
   'diy-vs-professional',
   'dog-poop-cleanup-asheville-summer-heat',
   'fall-winter-dog-poop-cleanup-asheville',

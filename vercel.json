@@ -19,6 +19,16 @@
   ],
   "redirects": [
     {
+      "source": "/blog/customer-success-stories",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/spring-special",
+      "destination": "/1st-scoop-free",
+      "permanent": false
+    },
+    {
       "source": "/products/:path*",
       "destination": "/",
       "permanent": true

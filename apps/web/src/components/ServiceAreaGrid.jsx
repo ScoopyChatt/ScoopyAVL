@@ -3,6 +3,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 
+// Display names whose /service/<slug> page is not the name lower-cased.
+const SLUG_OVERRIDES = { 'Downtown Asheville': 'downtown' };
+const toSlug = (area) => SLUG_OVERRIDES[area] || area.toLowerCase().replace(/ /g, '-');
+
 const ServiceAreaGrid = ({ areas }) => {
   if (!areas || areas.length === 0) return null;
 
@@ -11,7 +15,7 @@ const ServiceAreaGrid = ({ areas }) => {
       {areas.map((area, idx) => (
         <Link 
           key={idx} 
-          to={`/service/${area.toLowerCase().replace(/ /g, '-')}`}
+          to={`/service/${toSlug(area)}`}
           className="flex items-center p-4 bg-card rounded-xl border border-border shadow-sm hover:shadow-md hover:border-primary/50 transition-all duration-300 group"
         >
           <div className="bg-primary/10 p-2 rounded-lg mr-3 group-hover:bg-primary/20 transition-colors">

@@ -1,7 +1,73 @@
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, Globe, Facebook, Instagram } from 'lucide-react';
+
+// Town pages and blog posts otherwise link only to the main menu. These blocks give
+// each one links to its neighbours (town pages) and to related reading (blog posts),
+// so search engines can find and connect them.
+const TOWN_PAGES = [
+  ['asheville', 'Asheville'], ['west-asheville', 'West Asheville'], ['downtown', 'Downtown Asheville'],
+  ['biltmore-forest', 'Biltmore Forest'], ['arden', 'Arden'], ['fletcher', 'Fletcher'],
+  ['hendersonville', 'Hendersonville'], ['mills-river', 'Mills River'], ['brevard', 'Brevard'],
+  ['black-mountain', 'Black Mountain'], ['swannanoa', 'Swannanoa'], ['fairview', 'Fairview'],
+  ['weaverville', 'Weaverville'], ['woodfin', 'Woodfin'], ['candler', 'Candler'],
+];
+
+const READING = [
+  ['/blog/pooper-scooper-cost-asheville', 'How much pooper scooper service costs in Asheville'],
+  ['/blog/what-does-a-pooper-scooper-service-do-asheville', 'What a pooper scooper visit includes'],
+  ['/blog/how-often-scoop-dog-poop-asheville', 'How often to scoop dog poop'],
+  ['/blog/fall-winter-dog-poop-cleanup-asheville', 'Dog poop cleanup in fall and winter'],
+  ['/blog/best-dog-parks-asheville-nc', 'Best dog parks in Asheville'],
+];
+
+const RelatedLinks = () => {
+  const { pathname } = useLocation();
+  const path = pathname.replace(/\/+$/, '');
+  const linkClass = 'text-sm text-slate-300 hover:text-primary transition-colors';
+
+  if (path.startsWith('/service/')) {
+    const current = path.slice('/service/'.length);
+    return (
+      <div className="mb-12 pb-10 border-b border-slate-800">
+        <h3 className="text-white font-bold text-lg mb-4">Nearby Areas We Serve</h3>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 mb-6">
+          {TOWN_PAGES.filter(([slug]) => slug !== current).map(([slug, name]) => (
+            <li key={slug}><Link to={`/service/${slug}`} className={linkClass}>Dog poop removal in {name}</Link></li>
+          ))}
+        </ul>
+        <h3 className="text-white font-bold text-lg mb-4">Helpful Reading</h3>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {READING.slice(0, 3).map(([to, label]) => (
+            <li key={to}><Link to={to} className={linkClass}>{label}</Link></li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (path.startsWith('/blog/')) {
+    return (
+      <div className="mb-12 pb-10 border-b border-slate-800">
+        <h3 className="text-white font-bold text-lg mb-4">Keep Reading</h3>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 mb-6">
+          {READING.filter(([to]) => to !== path).slice(0, 4).map(([to, label]) => (
+            <li key={to}><Link to={to} className={linkClass}>{label}</Link></li>
+          ))}
+        </ul>
+        <h3 className="text-white font-bold text-lg mb-4">Where We Scoop</h3>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {TOWN_PAGES.map(([slug, name]) => (
+            <li key={slug}><Link to={`/service/${slug}`} className={linkClass}>{name}</Link></li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  return null;
+};
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -9,6 +75,7 @@ const Footer = () => {
   return (
     <footer className="bg-slate-950 text-slate-300 py-12 md:py-16 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <RelatedLinks />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-12">
           {/* Brand */}
           <div className="space-y-4">
@@ -48,11 +115,16 @@ const Footer = () => {
             <h3 className="text-white font-bold text-lg mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li><Link to="/" className="hover:text-primary transition-colors text-sm">Home</Link></li>
-              <li><Link to="/services" className="hover:text-primary transition-colors text-sm">Dog Poop Removal</Link></li>
+              <li><Link to="/dog-poop-removal-asheville" className="hover:text-primary transition-colors text-sm">Dog Poop Removal</Link></li>
               <li><Link to="/near-me" className="hover:text-primary transition-colors text-sm">Service Areas</Link></li>
               <li><Link to="/blog" className="hover:text-primary transition-colors text-sm">Blog</Link></li>
               <li><Link to="/faq" className="hover:text-primary transition-colors text-sm">FAQ</Link></li>
               <li><Link to="/about" className="hover:text-primary transition-colors text-sm">About Us</Link></li>
+              <li><Link to="/pricing" className="hover:text-primary transition-colors text-sm">Pricing</Link></li>
+              <li><Link to="/blog/pooper-scooper-cost-asheville" className="hover:text-primary transition-colors text-sm">Cost Guide</Link></li>
+              <li><Link to="/1st-scoop-free" className="hover:text-primary transition-colors text-sm">1st Scoop Free</Link></li>
+              <li><Link to="/blog/best-dog-parks-asheville-nc" className="hover:text-primary transition-colors text-sm">Asheville Dog Parks</Link></li>
+              <li><Link to="/pet-safe-checklist" className="hover:text-primary transition-colors text-sm">Pet-Safe Yard Checklist</Link></li>
             </ul>
           </div>
 
@@ -60,9 +132,10 @@ const Footer = () => {
           <div>
             <h3 className="text-white font-bold text-lg mb-4">Our Services</h3>
             <ul className="space-y-2">
-              <li><Link to="/services" className="hover:text-primary transition-colors text-sm">Pooper Scooper Service</Link></li>
+              <li><Link to="/dog-poop-scooping-asheville" className="hover:text-primary transition-colors text-sm">Pooper Scooper Service</Link></li>
               <li><Link to="/services" className="hover:text-primary transition-colors text-sm">Dog Poop Removal</Link></li>
-              <li><Link to="/services" className="hover:text-primary transition-colors text-sm">Pet Waste Removal</Link></li>
+              <li><Link to="/pet-waste-removal-asheville" className="hover:text-primary transition-colors text-sm">Pet Waste Removal</Link></li>
+              <li><Link to="/yard-cleanup-asheville" className="hover:text-primary transition-colors text-sm">Yard Cleanup for Pet Owners</Link></li>
               <li><Link to="/one-time-cleanup" className="hover:text-primary transition-colors text-sm">One-Time Poop Pick Up Service</Link></li>
               <li><Link to="/hoa-pet-waste-removal-asheville" className="hover:text-primary transition-colors text-sm">HOA Pet Waste Removal</Link></li>
               <li><Link to="/apartment-dog-park-cleaning-asheville" className="hover:text-primary transition-colors text-sm">Apartment Dog Park Cleaning</Link></li>

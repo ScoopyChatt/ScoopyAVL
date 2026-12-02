@@ -160,7 +160,7 @@ const PrivacyPolicyPage = () => {
                 <Shield className="w-8 h-8 text-primary" />
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-6 text-balance tracking-tight">
-              Privacy Policy &mdash; How Scoopy Doo Protects Your Personal Information
+              Privacy Policy — How Scoopy Doo Protects Your Personal Information
             </h1>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 At Scoopy Doo, we respect your privacy as much as we respect your yard. This policy outlines how we handle your personal information with care and security.
@@ -251,7 +251,7 @@ const PrivacyPolicyPage = () => {
             <li><Link to="/pricing" className="text-primary hover:underline font-medium text-sm">Pricing</Link></li>
             <li><Link to="/quote" className="text-primary hover:underline font-medium text-sm">Get a Quote</Link></li>
             <li><Link to="/faq" className="text-primary hover:underline font-medium text-sm">FAQ</Link></li>
-            <li><Link to="/reviews" className="text-primary hover:underline font-medium text-sm">Reviews</Link></li>
+            <li><Link to="/blog/pooper-scooper-cost-asheville" className="text-primary hover:underline font-medium text-sm">Cost Guide</Link></li>
             <li><Link to="/service-areas" className="text-primary hover:underline font-medium text-sm">Service Areas</Link></li>
             <li><Link to="/blog" className="text-primary hover:underline font-medium text-sm">Blog</Link></li>
           </ul>

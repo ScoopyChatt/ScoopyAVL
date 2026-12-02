@@ -19,9 +19,9 @@ const AboutPage = () => {
   ];
 
   const values = [
-    { title: "We show up, every time", body: "Rain, cold, heat &mdash; we are on your route every scheduled week without exception. Our customers never have to wonder if we showed up." },
+    { title: "We show up, every time", body: "Rain, cold, heat — we are on your route every scheduled week without exception. Our customers never have to wonder if we showed up." },
     { title: "We treat your property with respect", body: "We close and photograph your gate after every visit. We sanitize our equipment between every yard. We haul all waste off your property entirely." },
-    { title: "We are genuinely local", body: "We live in the Asheville area. We know the neighborhoods, the terrain, and the community. This is not a franchise &mdash; it is our business and our reputation." },
+    { title: "We are genuinely local", body: "We live in the Asheville area. We know the neighborhoods, the terrain, and the community. This is not a franchise — it is our business and our reputation." },
     { title: "No contracts, no games", body: "We earn your business every single week. There are no lock-in contracts, no cancellation fees, and no confusing pricing. You get what you pay for and nothing you did not agree to." },
   ];
 
@@ -29,10 +29,10 @@ const AboutPage = () => {
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet>
         <title>About Scoopy Doo | Asheville Pet Waste Removal</title>
-        <meta name="description" content="Meet Scoopy Doo AVL &mdash; Asheville's locally owned and operated pet waste removal company. Weekly, bi-weekly, and one-time dog waste cleanup for homes and HOAs." />
+        <meta name="description" content="Meet Scoopy Doo AVL — Asheville's locally owned and operated pet waste removal company. Weekly, bi-weekly, and one-time dog waste cleanup for homes and HOAs." />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content="About Scoopy Doo | Asheville Pet Waste Removal" />
-        <meta property="og:description" content="Meet Scoopy Doo AVL &mdash; Asheville's locally owned and operated pet waste removal company." />
+        <meta property="og:description" content="Meet Scoopy Doo AVL — Asheville's locally owned and operated pet waste removal company." />
         <meta property="og:url" content={canonicalUrl} />
       </Helmet>
 
@@ -45,7 +45,7 @@ const AboutPage = () => {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-3xl mx-auto">
             <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-bold uppercase tracking-wider mb-6">Locally Owned</span>
             <h1 className="text-4xl md:text-5xl font-extrabold text-foreground mb-6">
-                About Scoopy Doo &mdash; Asheville, NC Pet Waste Removal Company
+                About Scoopy Doo — Asheville, NC Pet Waste Removal Company
               </h1>
             <p className="text-lg md:text-xl text-muted-foreground">A locally owned business built on showing up, doing the work right, and making Asheville yards a little cleaner every week.</p>
           </motion.div>
@@ -70,23 +70,23 @@ const AboutPage = () => {
               <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
                 <h2 className="text-3xl font-bold text-foreground mb-6">Our Story</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">Scoopy Doo AVL is a locally owned and operated pet waste removal service, started by Asheville-area neighbors who saw a real need in their community and decided to fill it. What started as a simple idea has grown into a service Asheville families rely on every week.</p>
-                <p className="text-muted-foreground leading-relaxed mb-4">We serve communities across the Asheville metro area and Western North Carolina. Our team shows up in uniform, follows a systematic grid-pattern process on every yard, and never cuts corners &mdash; because this is our community too, and our name is on every truck.</p>
+                <p className="text-muted-foreground leading-relaxed mb-4">We serve communities across the Asheville metro area and Western North Carolina. Our team shows up in uniform, follows a systematic grid-pattern process on every yard, and never cuts corners — because this is our community too, and our name is on every truck.</p>
                 <p className="text-muted-foreground leading-relaxed mb-6">We built the business around a simple promise: make it easy. Online quotes. Online payment. A text when we are on the way. A photo of your secured gate when we are done. No contracts. No surprises.</p>
                 <Button asChild size="lg" className="rounded-xl px-8 font-bold">
                   <Link to="/quote">Get Your Free Quote</Link>
                 </Button>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="space-y-4">
-                {/* Team photo &mdash; Asheville mural */}
+                {/* Team photo — Asheville mural */}
                 <div className="rounded-2xl overflow-hidden border border-border shadow-lg aspect-[4/3] bg-muted flex items-center justify-center">
                   <img
                     src="/team-asheville-mural.jpg"
-                    alt="Scoopy Doo AVL &mdash; locally owned pet waste removal serving Asheville, NC"
+                    alt="Scoopy Doo AVL — locally owned pet waste removal serving Asheville, NC"
                     className="w-full h-full object-cover"
                     onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex'; }}
                   />
                   <div style={{display:'none'}} className="w-full h-full items-center justify-center text-muted-foreground text-sm p-8 text-center">
-                    <span>Locally owned and operated &mdash; Asheville, NC</span>
+                    <span>Locally owned and operated — Asheville, NC</span>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">

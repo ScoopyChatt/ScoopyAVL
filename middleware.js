@@ -40,7 +40,6 @@ const PAGES = [
   '/reddit-oauth-callback',
   '/service-areas',
   '/services',
-  '/spring-special',
   '/terms-of-service',
   '/thank-you',
   '/yard-cleanup-asheville',
@@ -53,7 +52,6 @@ const BLOG_POSTS = [
   'best-pooper-scooper-services-asheville',
   'black-mountain',
   'commercial-pet-waste-removal-asheville',
-  'customer-success-stories',
   'diy-vs-professional',
   'dog-poop-cleanup-asheville-summer-heat',
   'fall-winter-dog-poop-cleanup-asheville',
@@ -84,6 +82,8 @@ const SERVICE_AREAS = [
 // being answered with a 404 here.
 const LEGACY = [
   '/about-us', '/our-services', '/contact', '/contact-us', '/service-area', '/quoterequest',
+  '/spring-special', // out of season: redirects to /1st-scoop-free
+  '/blog/customer-success-stories', // Chattanooga copy with unverified stories: redirects to /blog
 ];
 
 const known = new Set([
