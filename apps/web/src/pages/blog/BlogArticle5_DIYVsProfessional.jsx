@@ -15,24 +15,24 @@ const BlogArticle5_DIYVsProfessional = () => {
   const content = `
     <h2>How Much Time Does DIY Dog Waste Removal Actually Take?</h2>
     <p>
-      For a household with one or two dogs, a thorough yard cleaning takes 20 to 45 minutes per week &mdash; roughly 17 to 39 hours per year, nearly a full work week spent picking up dog poop. With three dogs or a large yard, that climbs past 50 hours annually. Professional services complete the same job in 10 to 15 minutes using grid-walk methods and commercial tools, then remove the waste from your property entirely.
+      For a household with one or two dogs, a thorough yard cleaning takes 20 to 45 minutes per week — roughly 17 to 39 hours per year, nearly a full work week spent picking up dog poop. With three dogs or a large yard, that climbs past 50 hours annually. Professional services complete the same job in 10 to 15 minutes using grid-walk methods and commercial tools, then remove the waste from your property entirely.
     </p>
 
     <h2>Is Picking Up Dog Poop Yourself a Health Risk?</h2>
     <p>
-      Yes, when done without proper precautions. Dog feces contain E. coli, Salmonella, hookworm larvae, and roundworm eggs that survive in soil for years. DIY cleanup with household tools often misses residue, leaves pathogens on gloves or shoes, and risks cross-contamination when bags tear. Professional technicians wear dedicated footwear sanitized between every yard, use commercial-grade scoopers, and double-bag all waste &mdash; significantly reducing your household's exposure to the 11 documented zoonotic pathogens in dog waste.
+      Yes, when done without proper precautions. Dog feces contain E. coli, Salmonella, hookworm larvae, and roundworm eggs that survive in soil for years. DIY cleanup with household tools often misses residue, leaves pathogens on gloves or shoes, and risks cross-contamination when bags tear. Professional technicians wear dedicated footwear sanitized between every yard, use commercial-grade scoopers, and double-bag all waste — significantly reducing your household's exposure to the 11 documented zoonotic pathogens in dog waste.
     </p>
 
     <h2>Is Professional Pooper Scooper Service Worth the Cost in Asheville?</h2>
     <p>
-      Scoopy Doo's weekly service starts at $20 per visit for one dog. DIY supplies &mdash; bags, scoopers that break every few months, deodorizers &mdash; cost roughly $8 to $12 per month. Against 20 to 45 minutes of labor eliminated each week, professional service delivers real time savings at a modest weekly cost. For most Asheville households, it is one of the highest-value recurring services available.
+      Scoopy Doo's weekly service starts at $20 per visit for one dog. DIY supplies — bags, scoopers that break every few months, deodorizers — cost roughly $8 to $12 per month. Against 20 to 45 minutes of labor eliminated each week, professional service delivers real time savings at a modest weekly cost. For most Asheville households, it is one of the highest-value recurring services available.
     </p>
 
     <h2>What Are the Hidden Costs of DIY Waste Removal?</h2>
     <p>Most homeowners underestimate the true DIY cost:</p>
     <ul>
-      <li><strong>Supplies:</strong> Heavy-duty bags, scoopers replaced every 3&ndash;6 months, deodorizers &mdash; $100 to $150 per year</li>
-      <li><strong>Lawn damage:</strong> Missed cleanups cause nitrogen burn patches requiring reseeding &mdash; $20 to $60 per repair</li>
+      <li><strong>Supplies:</strong> Heavy-duty bags, scoopers replaced every 3–6 months, deodorizers — $100 to $150 per year</li>
+      <li><strong>Lawn damage:</strong> Missed cleanups cause nitrogen burn patches requiring reseeding — $20 to $60 per repair</li>
       <li><strong>Inconsistency penalty:</strong> Skipped weeks compound into overwhelming sessions and higher bacterial soil contamination</li>
       <li><strong>Disposal odor:</strong> Large volumes in residential trash bins attract flies and create odor throughout summer; professional services remove waste from the property entirely</li>
     </ul>
@@ -44,7 +44,7 @@ const BlogArticle5_DIYVsProfessional = () => {
 
     <h2>Can You Compost Dog Waste?</h2>
     <p>
-      No. Dog waste should never be composted for gardens or play areas. Unlike composted cow or horse manure, dog waste is highly acidic and contains pathogens that standard home composting temperatures cannot reliably kill. The USDA advises against using pet waste as compost unless it reaches and sustains internal temperatures above 165&deg;F &mdash; conditions that residential composters do not achieve.
+      No. Dog waste should never be composted for gardens or play areas. Unlike composted cow or horse manure, dog waste is highly acidic and contains pathogens that standard home composting temperatures cannot reliably kill. The USDA advises against using pet waste as compost unless it reaches and sustains internal temperatures above 165&deg;F — conditions that residential composters do not achieve.
     </p>
   `;
 

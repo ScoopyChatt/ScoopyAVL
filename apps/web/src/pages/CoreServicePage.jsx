@@ -8,19 +8,20 @@ import Footer from '@/components/Footer.jsx';
 import CTAButton from '@/components/CTAButton.jsx';
 import LocationSection from '@/components/LocationSection.jsx';
 import { generateServiceSchema } from '@/utils/schemaGenerators.js';
+import { SHOW_REVIEWS } from '@/data/business.js';
 
 const faqs = [
   {
     question: "What is Scoopy Doo and what does the service include?",
-    answer: "Scoopy Doo LLC is Asheville's locally owned dog poop removal and pooper scooper service. Every visit includes a full grid-pattern yard sweep, double-bagged waste removal hauled off your property, gate closure, and a photo confirmation sent to you. No contracts &mdash; cancel or change anytime."
+    answer: "Scoopy Doo LLC is Asheville's locally owned dog poop removal and pooper scooper service. Every visit includes a full grid-pattern yard sweep, double-bagged waste removal hauled off your property, gate closure, and a photo confirmation sent to you. No contracts — cancel or change anytime."
   },
   {
     question: "How does Scoopy Doo pet waste removal work?",
-    answer: "It's simple: request a free quote online, we send you pricing based on yard size and number of dogs, and you pick a schedule. We show up on your day, text you when we're on the way, clean the entire yard, close your gate, and send a photo when done. Payment is handled online &mdash; no checks, no phone tag."
+    answer: "It's simple: request a free quote online, we send you pricing based on yard size and number of dogs, and you pick a schedule. We show up on your day, text you when we're on the way, clean the entire yard, close your gate, and send a photo when done. Payment is handled online — no checks, no phone tag."
   },
   {
     question: "Do you offer a scoopy poopy service near Asheville, NC?",
-    answer: "Yes &mdash; Scoopy Doo provides professional pooper scooper and scoopy poopy service throughout the Asheville metro including Arden, Fletcher, Black Mountain, Hendersonville, Fairview, Swannanoa, Weaverville, Woodfin, Candler, Mills River, Biltmore Forest, and Brevard."
+    answer: "Yes — Scoopy Doo provides professional pooper scooper and scoopy poopy service throughout the Asheville metro including Arden, Fletcher, Black Mountain, Hendersonville, Fairview, Swannanoa, Weaverville, Woodfin, Candler, Mills River, Biltmore Forest, and Brevard."
   },
   {
     question: "How often should I schedule dog waste removal?",
@@ -28,11 +29,11 @@ const faqs = [
   },
   {
     question: "Is Scoopy Doo dog waste removal safe for kids and pets?",
-    answer: "Yes. We sanitize all scooping equipment between every yard to prevent cross-contamination. We never use harmful chemicals in your yard, and we haul all waste fully off the property. A clean yard is a safer yard &mdash; dog waste carries bacteria and parasites that are hazardous to children and other animals."
+    answer: "Yes. We sanitize all scooping equipment between every yard to prevent cross-contamination. We never use harmful chemicals in your yard, and we haul all waste fully off the property. A clean yard is a safer yard — dog waste carries bacteria and parasites that are hazardous to children and other animals."
   },
   {
     question: "How much does pooper scooper service cost in Asheville?",
-    answer: "Pricing is based on yard size and the number of dogs. Most Asheville homeowners pay between $15&ndash;$30 per weekly visit. The fastest way to get your exact price is to submit a free quote request &mdash; we respond the same day, usually within a few hours."
+    answer: "Pricing is based on yard size and the number of dogs. Most Asheville homeowners pay between $15–$30 per weekly visit. The fastest way to get your exact price is to submit a free quote request — we respond the same day, usually within a few hours."
   },
   {
     question: "Do you service HOAs and apartment communities?",
@@ -105,7 +106,7 @@ const CoreServicePage = () => {
               <img
                 src="/hero-asheville-1.jpeg"
                 alt="Dog waste removal service in action in Asheville, NC"
-                title="Scoopy Doo Professional Dog Poop Removal &mdash; Asheville, NC"
+                title="Scoopy Doo Professional Dog Poop Removal — Asheville, NC"
                 className="w-full h-auto rounded-2xl shadow-2xl border border-border/50 object-cover"
                 loading="eager"
                 fetchPriority="high"
@@ -129,7 +130,7 @@ const CoreServicePage = () => {
               <div className="order-2 md:order-1">
                 <h2 className="mb-6 text-3xl font-bold">Pet Waste Removal Benefits</h2>
                 <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                  Leaving pet waste to accumulate isn't just an eyesore&mdash;it's a health hazard. As a dedicated poop pick up company, we know that dog waste carries harmful bacteria and parasites that can infect other pets and children.
+                  Leaving pet waste to accumulate isn't just an eyesore—it's a health hazard. As a dedicated poop pick up company, we know that dog waste carries harmful bacteria and parasites that can infect other pets and children.
                 </p>
                 <ul className="space-y-4 mb-8">
                   <li className="flex items-center text-foreground font-medium">
@@ -155,7 +156,7 @@ const CoreServicePage = () => {
                   <img
                     src="/hero-asheville-2.jpeg"
                     alt="Professional pooper scooper equipment used by Scoopy Doo in Asheville"
-                    title="Professional Pet Waste Removal Equipment &mdash; Scoopy Doo LLC"
+                    title="Professional Pet Waste Removal Equipment — Scoopy Doo LLC"
                     className="w-full h-full object-cover"
                     loading="lazy"
                     decoding="async"
@@ -188,13 +189,13 @@ const CoreServicePage = () => {
           </div>
         </section>
 
-        {/* Featured Testimonial - Elfsight Google Reviews Widget */}
-        <section className="py-24 bg-background">
+        {/* Featured Testimonial - Elfsight Google Reviews Widget (hidden until it has AVL reviews) */}
+        {SHOW_REVIEWS && <section className="py-24 bg-background">
           <div className="container-shell max-w-4xl">
             <h2 className="text-center mb-12 text-3xl font-bold">What Our Customers Say</h2>
             <div className="elfsight-app-8240dd2e-e144-493a-add7-52c8fd1b05f7" data-elfsight-app-lazy></div>
           </div>
-        </section>
+        </section>}
 
         {/* FAQ Section */}
         <section className="py-24 bg-muted/30 border-t border-border">

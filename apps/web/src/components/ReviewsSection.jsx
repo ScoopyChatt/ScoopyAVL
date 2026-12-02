@@ -6,6 +6,7 @@ import { Star, Quote, ChevronLeft, ChevronRight, MessageSquare as MessageSquareO
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import apiServerClient from '@/lib/apiServerClient.js';
+import { SHOW_REVIEWS } from '@/data/business.js';
 
 const formatDate = (dateString) => {
   if (!dateString) return '';
@@ -31,7 +32,7 @@ const getInitials = (name) => {
   return name.substring(0, 2).toUpperCase();
 };
 
-const ReviewsSection = () => {
+const ReviewsSectionInner = () => {
   const [showFallback, setShowFallback] = useState(false);
   const [fallbackReviews, setFallbackReviews] = useState([]);
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start', loop: true, skipSnaps: false });
@@ -183,5 +184,7 @@ const ReviewsSection = () => {
     </section>
   );
 };
+
+const ReviewsSection = () => (SHOW_REVIEWS ? <ReviewsSectionInner /> : null);
 
 export default ReviewsSection;

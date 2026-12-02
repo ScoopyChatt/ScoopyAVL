@@ -15,9 +15,9 @@ const SERVICE_AREAS = [
   'Swannanoa', 'Weaverville', 'Fairview', 'Mills River', 'Hendersonville',
 ];
 
-// Fall 2026 offer. Prices match the `base` values in components/QuoteForm.jsx.
-// After OFFER_END, swap this page back to evergreen copy (and inject-seo.cjs).
-const OFFER_END = 'November 30, 2026';
+// Ongoing new-customer offer (matches the Meta ads from Nov 20 2026: first cleanup
+// free with weekly service, no end date). Prices match `base` in components/QuoteForm.jsx.
+// If you add an end date again, update inject-seo.cjs and create-static-pages.cjs too.
 
 const TRUST_ITEMS = [
   { icon: BadgeCheck, label: 'Locally Owned & Operated' },
@@ -35,8 +35,8 @@ const OFFER_STEPS = [
 
 const FirstScoopFreePage = () => {
   const canonicalUrl = getCanonicalUrl('/1st-scoop-free');
-  const pageTitle = 'Fall Special: 1st Scoop FREE | Dog Poop Removal Asheville';
-  const pageDesc = "Fall special through Nov 30: your first scoop is free when you prepay your first month of weekly or 2X-weekly dog poop removal in Asheville. No contracts.";
+  const pageTitle = '1st Scoop FREE | Dog Poop Removal Asheville, NC';
+  const pageDesc = "New customers: your first scoop is free when you start weekly or 2X-weekly dog poop removal in Asheville, from $20 per visit. No contracts, cancel anytime.";
 
   return (
     <>
@@ -90,12 +90,12 @@ const FirstScoopFreePage = () => {
                 <div className="inline-flex items-center gap-3 rounded-2xl bg-primary text-primary-foreground px-6 py-4 md:px-8 md:py-5 shadow-xl shadow-primary/20 mb-6 max-w-2xl">
                   <Gift className="h-7 w-7 md:h-8 md:w-8 flex-shrink-0" />
                   <span className="text-xl md:text-2xl font-extrabold text-balance leading-snug">
-                    Fall Special: Your 1st Scoop is FREE With a Weekly or 2X-Weekly Plan
+                    New Customers: Your 1st Scoop is FREE With a Weekly or 2X-Weekly Plan
                   </span>
                 </div>
 
                 <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-[60ch] mx-auto">
-                  Falling leaves hide what your dog leaves behind. Get your yard back before the holidays, and your first visit is on us. Offer ends {OFFER_END}.
+                  Get your yard back without lifting a scooper. Start weekly service from $20 a visit, and your first visit is on us.
                 </p>
               </motion.div>
 
@@ -143,7 +143,7 @@ const FirstScoopFreePage = () => {
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Offer valid for new weekly and 2X-weekly customers who sign up by {OFFER_END}. First month must be paid up front. Not available with bi-weekly service or one-time cleanups. Additional dogs add a small per-visit fee; your exact price is shown instantly below.
+                  Offer valid for new weekly and 2X-weekly customers. First month must be paid up front. Not available with bi-weekly service or one-time cleanups. Additional dogs add a small per-visit fee; your exact price is shown instantly below.
                 </p>
               </motion.div>
 

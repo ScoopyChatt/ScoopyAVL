@@ -103,7 +103,7 @@ const PricingPage = () => {
             <li><Link to="/pricing" className="text-primary hover:underline font-medium text-sm">Pricing</Link></li>
             <li><Link to="/quote" className="text-primary hover:underline font-medium text-sm">Get a Quote</Link></li>
             <li><Link to="/faq" className="text-primary hover:underline font-medium text-sm">FAQ</Link></li>
-            <li><Link to="/reviews" className="text-primary hover:underline font-medium text-sm">Reviews</Link></li>
+            <li><Link to="/blog/pooper-scooper-cost-asheville" className="text-primary hover:underline font-medium text-sm">Cost Guide</Link></li>
             <li><Link to="/service-areas" className="text-primary hover:underline font-medium text-sm">Service Areas</Link></li>
             <li><Link to="/blog" className="text-primary hover:underline font-medium text-sm">Blog</Link></li>
           </ul>

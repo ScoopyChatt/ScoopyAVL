@@ -24,6 +24,11 @@ export const BUSINESS = {
 };
 
 // Towns with a /service/<slug> page. Order is how they read in prose.
+// The reviews widget (Elfsight 8240dd2e...) shows nothing today, which left an empty
+// "What Our Customers Say" heading on ~10 pages. Set true once the widget shows real
+// Scoopy Doo AVL Google reviews.
+export const SHOW_REVIEWS = false;
+
 export const SERVICE_TOWNS = [
   'Asheville', 'West Asheville', 'Arden', 'Fletcher', 'Hendersonville', 'Black Mountain',
   'Weaverville', 'Fairview', 'Candler', 'Swannanoa', 'Woodfin', 'Mills River',

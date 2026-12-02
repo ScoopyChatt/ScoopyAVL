@@ -23,7 +23,7 @@ const ServicesPage = () => {
   const plans = [
     {
       title: 'Weekly Service',
-      description: "Our most popular option. We visit once a week and remove all waste from your yard &mdash; every time, without fail.",
+      description: "Our most popular option. We visit once a week and remove all waste from your yard — every time, without fail.",
       benefits: ['Prevents buildup and odor between visits', 'Best for homes with 2+ dogs', 'Scheduled to the same day each week', 'Waste hauled fully off property'],
       mostPopular: true
     },
@@ -66,7 +66,7 @@ const ServicesPage = () => {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground mb-6 leading-tight">
                 Pet Waste Removal Services in Asheville, NC
               </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8">Weekly, bi-weekly, one-time, commercial, and HOA service &mdash; all with online quotes, on-the-way texts, and gate photo confirmation. No contracts, ever.</p>
+            <p className="text-lg md:text-xl text-muted-foreground mb-8">Weekly, bi-weekly, one-time, commercial, and HOA service — all with online quotes, on-the-way texts, and gate photo confirmation. No contracts, ever.</p>
             <Button asChild size="lg" className="rounded-xl px-8 h-14 text-base font-bold">
               <Link to="/quote">Get Your Free Quote</Link>
             </Button>
@@ -99,7 +99,7 @@ const ServicesPage = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="bg-card border border-border rounded-2xl p-8">
                 <h3 className="text-2xl font-bold text-foreground mb-3">One-Time Cleanup</h3>
-                <p className="text-muted-foreground leading-relaxed mb-6">Perfect for moving in or out, hosting an event, seasonal yard resets, or just trying us out before committing to regular service. Same thorough grid-pattern process as recurring visits &mdash; all waste removed from the property.</p>
+                <p className="text-muted-foreground leading-relaxed mb-6">Perfect for moving in or out, hosting an event, seasonal yard resets, or just trying us out before committing to regular service. Same thorough grid-pattern process as recurring visits — all waste removed from the property.</p>
                 <ul className="space-y-2 mb-6">
                   {["No commitment or contract required", "Waste fully removed from property", "Gate secured and photo sent when done", "Usually scheduled within 2-5 days"].map((item, i) => (
                     <li key={i} className="flex items-center gap-2 text-sm text-foreground"><CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" />{item}</li>
@@ -111,7 +111,7 @@ const ServicesPage = () => {
               </div>
               <div className="bg-card border border-border rounded-2xl p-8">
                 <h3 className="text-2xl font-bold text-foreground mb-3">First-Time Deep Clean</h3>
-                <p className="text-muted-foreground leading-relaxed mb-6">If your yard has been unmanaged for weeks or months, we start with a thorough deep clean to get it back to baseline before beginning regular service. Overgrown yards and accumulated waste are never a problem &mdash; we handle it all.</p>
+                <p className="text-muted-foreground leading-relaxed mb-6">If your yard has been unmanaged for weeks or months, we start with a thorough deep clean to get it back to baseline before beginning regular service. Overgrown yards and accumulated waste are never a problem — we handle it all.</p>
                 <ul className="space-y-2 mb-6">
                   {["Handles heavily accumulated waste", "Grid-pattern search covers every inch", "Fresh start before recurring service begins", "Priced based on yard size and waste level"].map((item, i) => (
                     <li key={i} className="flex items-center gap-2 text-sm text-foreground"><CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" />{item}</li>
@@ -132,7 +132,7 @@ const ServicesPage = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
               <div>
                 <p className="text-muted-foreground leading-relaxed mb-6">Scoopy Doo serves commercial properties throughout the Asheville metro and Western North Carolina. We work with apartment complexes, HOA communities, veterinary offices, dog daycares, pet-friendly businesses, and municipal dog parks to maintain clean, safe outdoor environments.</p>
-                <p className="text-muted-foreground leading-relaxed mb-6">Commercial pet waste management is about more than aesthetics &mdash; it is about liability, tenant satisfaction, and regulatory compliance. Unmanaged pet waste in shared spaces creates health risks and generates resident complaints. Professional, scheduled service is the most reliable solution.</p>
+                <p className="text-muted-foreground leading-relaxed mb-6">Commercial pet waste management is about more than aesthetics — it is about liability, tenant satisfaction, and regulatory compliance. Unmanaged pet waste in shared spaces creates health risks and generates resident complaints. Professional, scheduled service is the most reliable solution.</p>
                 <ul className="space-y-3">
                   {[
                     "Apartment complexes and multi-family communities",
@@ -150,7 +150,7 @@ const ServicesPage = () => {
                 <h3 className="text-xl font-bold text-foreground mb-4">What Commercial Service Includes</h3>
                 <ul className="space-y-4">
                   {[
-                    { title: "Flexible scheduling", desc: "Daily, several times per week, or weekly &mdash; based on usage levels." },
+                    { title: "Flexible scheduling", desc: "Daily, several times per week, or weekly — based on usage levels." },
                     { title: "Complete waste removal", desc: "All waste hauled off-site, not collected into on-site bins." },
                     { title: "Equipment sanitation", desc: "Tools sanitized between every property to prevent contamination." },
                     { title: "Service records", desc: "Documentation of every visit for HOA boards and property managers." },
@@ -173,10 +173,10 @@ const ServicesPage = () => {
         {/* HOA and Pet Waste Stations */}
         <section className="py-24 bg-background">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <SectionHeader icon={Sparkles} title="HOA & Apartment Pet Waste Stations" subtitle="We install, stock, and service pet waste stations so your community stays compliant and clean &mdash; with zero effort from management." />
+            <SectionHeader icon={Sparkles} title="HOA & Apartment Pet Waste Stations" subtitle="We install, stock, and service pet waste stations so your community stays compliant and clean — with zero effort from management." />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
               <div>
-                <p className="text-muted-foreground leading-relaxed mb-6">Pet waste stations &mdash; the bag dispensers and waste receptacles you see in well-managed communities &mdash; are only effective if they are stocked and emptied consistently. Scoopy Doo provides full-service station management so HOA boards and property managers can set it and forget it.</p>
+                <p className="text-muted-foreground leading-relaxed mb-6">Pet waste stations — the bag dispensers and waste receptacles you see in well-managed communities — are only effective if they are stocked and emptied consistently. Scoopy Doo provides full-service station management so HOA boards and property managers can set it and forget it.</p>
                 <p className="text-muted-foreground leading-relaxed mb-6">Communities with active pet waste programs see fewer complaints, higher resident satisfaction, and better compliance with pet policies. We help Asheville area HOAs build and maintain programs that actually work.</p>
                 <ul className="space-y-3">
                   {[
@@ -198,7 +198,7 @@ const ServicesPage = () => {
                 </div>
                 <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6">
                   <h3 className="font-bold text-foreground mb-2">For Property Managers</h3>
-                  <p className="text-muted-foreground text-sm">Reduce resident complaints and protect property values with a consistent pet waste program. We handle scheduling, execution, and documentation &mdash; you handle everything else.</p>
+                  <p className="text-muted-foreground text-sm">Reduce resident complaints and protect property values with a consistent pet waste program. We handle scheduling, execution, and documentation — you handle everything else.</p>
                 </div>
                 <Button asChild className="w-full rounded-xl font-bold">
                   <Link to="/quote">Get HOA or Apartment Pricing</Link>
@@ -211,10 +211,10 @@ const ServicesPage = () => {
         {/* Deodorizing and Sanitizing */}
         <section className="py-24 bg-muted/30 border-y border-border/50">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <SectionHeader icon={Droplets} title="Deodorizing & Yard Sanitizing" subtitle="Remove odors and kill bacteria in the ground &mdash; not just the waste itself." />
+            <SectionHeader icon={Droplets} title="Deodorizing & Yard Sanitizing" subtitle="Remove odors and kill bacteria in the ground — not just the waste itself." />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div>
-                <p className="text-muted-foreground leading-relaxed mb-6">Pet waste removal eliminates the source of the problem, but the bacteria and odor compounds it leaves behind in the soil can persist long after the waste is gone. Deodorizing and sanitizing treatments neutralize those residual effects and leave your yard genuinely clean &mdash; not just visually clean.</p>
+                <p className="text-muted-foreground leading-relaxed mb-6">Pet waste removal eliminates the source of the problem, but the bacteria and odor compounds it leaves behind in the soil can persist long after the waste is gone. Deodorizing and sanitizing treatments neutralize those residual effects and leave your yard genuinely clean — not just visually clean.</p>
                 <p className="text-muted-foreground leading-relaxed mb-6">This service is especially valuable for yards with years of accumulated contamination, areas near patios or high-traffic zones, or properties being prepared for sale or events. Ask about adding it to your regular service plan.</p>
                 <ul className="space-y-3">
                   {[
@@ -244,16 +244,16 @@ const ServicesPage = () => {
         {/* Health and Safety */}
         <section className="py-24 bg-background">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <SectionHeader icon={AlertTriangle} title="Why Pet Waste Is a Health and Safety Issue" subtitle="Dog waste is not just unpleasant. It is classified by the EPA as a pollutant &mdash; and it creates real risks for your family." />
+            <SectionHeader icon={AlertTriangle} title="Why Pet Waste Is a Health and Safety Issue" subtitle="Dog waste is not just unpleasant. It is classified by the EPA as a pollutant — and it creates real risks for your family." />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
               {[
                 {
                   title: "It carries dangerous pathogens",
-                  body: "A single gram of dog waste contains up to 23 million fecal coliform bacteria. Dog waste also commonly carries roundworms, hookworms, giardia, E. coli, and salmonella &mdash; many of which can infect humans, especially children who play on the ground."
+                  body: "A single gram of dog waste contains up to 23 million fecal coliform bacteria. Dog waste also commonly carries roundworms, hookworms, giardia, E. coli, and salmonella — many of which can infect humans, especially children who play on the ground."
                 },
                 {
                   title: "It damages your lawn",
-                  body: "Dog waste is highly acidic and kills grass on contact, creating the brown dead spots you see in yards. Unlike cattle manure, dog waste is not a fertilizer &mdash; it is a toxin that degrades soil health and destroys turf over time."
+                  body: "Dog waste is highly acidic and kills grass on contact, creating the brown dead spots you see in yards. Unlike cattle manure, dog waste is not a fertilizer — it is a toxin that degrades soil health and destroys turf over time."
                 },
                 {
                   title: "It pollutes local waterways",
@@ -285,7 +285,7 @@ const ServicesPage = () => {
               A Clean Yard Starts With Consistent Service
             </h3>
             <p className="text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Weekly and bi-weekly visits stop dead patches before they start and keep your yard a place kids and pets can actually use. No contracts, no surprises &mdash; just a clean yard, every visit.
+              Weekly and bi-weekly visits stop dead patches before they start and keep your yard a place kids and pets can actually use. No contracts, no surprises — just a clean yard, every visit.
             </p>
           </div>
         </section>
