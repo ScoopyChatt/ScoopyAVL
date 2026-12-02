@@ -13,31 +13,21 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, MapPin } from 'lucide-react';
 import { newEventId, getFbp, getFbc, trackPixel } from '@/lib/metaPixel.js';
 
-// No confirmed route days yet (new location, no customers as of launch) - every
-// entry has day: null. Once Tony has real routes, fill these in the same way
-// Chattanooga's SERVICE_AREA does, e.g. '28711': { area: 'Black Mountain', day: 'Tuesday' }.
+// Tony's service area (Dec 1, 2026): within about 15-20 miles / 25 minutes of Arden
+// (8 Loop Rd, 28704). Keep in step with src/lib/routeDays.js, the Zapier booking
+// workflow and the Make Meta-lead scenario. Service days are Tuesday and Friday.
 const SERVICE_AREA = {
-  '28801': { area: 'Downtown Asheville', day: null },
-  '28802': { area: 'Downtown Asheville', day: null },
+  '28704': { area: 'Arden', day: null },
+  '28732': { area: 'Fletcher', day: null },
   '28803': { area: 'South Asheville / Biltmore Forest', day: null },
-  '28804': { area: 'North Asheville', day: null },
+  '28801': { area: 'Downtown Asheville', day: null },
   '28805': { area: 'East Asheville', day: null },
   '28806': { area: 'West Asheville', day: null },
-  '28810': { area: 'Asheville', day: null },
-  '28813': { area: 'Asheville', day: null },
-  '28814': { area: 'Asheville', day: null },
-  '28815': { area: 'Asheville', day: null },
-  '28816': { area: 'West Asheville', day: null },
-  '28704': { area: 'Arden', day: null },
-  '28715': { area: 'Candler', day: null },
-  '28732': { area: 'Fletcher', day: null },
-  '28711': { area: 'Black Mountain', day: null },
-  '28778': { area: 'Swannanoa', day: null },
-  '28787': { area: 'Weaverville', day: null },
   '28730': { area: 'Fairview', day: null },
   '28759': { area: 'Mills River', day: null },
-  '28757': { area: 'Montreat', day: null },
-  '28701': { area: 'Alexander', day: null },
+  '28758': { area: 'Mountain Home', day: null },
+  '28742': { area: 'Horse Shoe', day: null },
+  '28731': { area: 'Flat Rock', day: null },
   '28791': { area: 'Hendersonville', day: null },
   '28792': { area: 'Hendersonville', day: null },
 };
@@ -295,7 +285,7 @@ const QuoteForm = ({ source = 'scoopyavl.com/quote' }) => {
   const onSubmit = async (values) => {
     // Service-area gate: reject out-of-area zips before submitting
     if (!SERVICE_AREA[values.serviceZipCode]) {
-      alert("Sorry - Scoopy Doo AVL is not in your service area yet. We currently serve Asheville, NC and the surrounding area within about 30 minutes. If you think this is a mistake, please call or text us at 828-844-8060.");
+      alert("Sorry - Scoopy Doo AVL is not in your service area yet. We currently serve Arden, Fletcher, South, East, West and Downtown Asheville, Fairview, Mills River, Flat Rock and Hendersonville. If you think this is a mistake, please call or text us at 828-844-8060.");
       return;
     }
     // Honeypot: real people never fill this. If it has a value, drop silently.
