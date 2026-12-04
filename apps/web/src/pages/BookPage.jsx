@@ -70,8 +70,13 @@ const BookPage = () => {
     if (location.state && location.state.webLead) return location.state.webLead;
     try { return JSON.parse(sessionStorage.getItem('scoopy_avl_web_lead') || 'null'); } catch { return null; }
   }, [leadId, params, location.state]);
-  const isWeb = !!webLead;
-  const isTest = leadId.startsWith('test-') || (isWeb && String(webLead.first_name || '').toUpperCase().startsWith('ZZTEST'));
+  // Website leads who left the quote form get a CRM link (?c=<contact id>); the booking
+  // webhook looks the contact up and the page then books them as a website lead.
+  const contactId = leadId || webLead ? '' : (params.get('c') || '').trim();
+  const [contactLead, setContactLead] = useState(null);
+  const webSrc = webLead || contactLead;
+  const isWeb = !!webSrc;
+  const isTest = leadId.startsWith('test-') || (isWeb && String(webSrc.first_name || '').toUpperCase().startsWith('ZZTEST'));
 
   const [lead, setLead] = useState(null);
   const [loadError, setLoadError] = useState('');
@@ -101,13 +106,17 @@ const BookPage = () => {
       setTakeAway(webLead.take_away === true);
       return;
     }
-    if (!leadId) { setLoadError('missing'); return; }
+    if (!leadId && !contactId) { setLoadError('missing'); return; }
     let cancelled = false;
-    fetch(`${BOOKING_URL}?action=lookup&l=${encodeURIComponent(leadId)}`)
+    const lookupUrl = leadId
+      ? `${BOOKING_URL}?action=lookup&l=${encodeURIComponent(leadId)}`
+      : `${BOOKING_URL}?action=lookup_contact&c=${encodeURIComponent(contactId)}`;
+    fetch(lookupUrl)
       .then(r => r.json())
       .then(data => {
         if (cancelled) return;
         if (!data || !data.ok) { setLoadError('notfound'); return; }
+        if (contactId) setContactLead({ ...data, lead_ref: `ghl-${contactId}` });
         setLead(data);
         setEmail(String(data.email || '').trim());
         setPhone(prettyPhone(data.phone));
@@ -117,7 +126,7 @@ const BookPage = () => {
       })
       .catch(() => { if (!cancelled) setLoadError('notfound'); });
     return () => { cancelled = true; };
-  }, [leadId, webLead]);
+  }, [leadId, webLead, contactId]);
 
   // Address suggestions as they type.
   useEffect(() => {
@@ -183,14 +192,14 @@ const BookPage = () => {
       };
       if (isWeb) {
         Object.assign(fields, {
-          source: 'website', first_name: webLead.first_name || '', last_name: webLead.last_name || '',
-          plan: plan || '', dogs: String(webLead.dogs || 1), lead_ref: webLead.lead_ref || '',
+          source: 'website', first_name: webSrc.first_name || '', last_name: webSrc.last_name || '',
+          plan: plan || '', dogs: String(webSrc.dogs || 1), lead_ref: webSrc.lead_ref || '',
         });
       }
       const res = await fetch(BOOKING_URL, { method: 'POST', body: new URLSearchParams(fields) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.ok === false) throw new Error('not ok');
-      if (isWeb) { try { sessionStorage.removeItem('scoopy_avl_web_lead'); } catch { /* ignore */ } }
+      if (webLead) { try { sessionStorage.removeItem('scoopy_avl_web_lead'); } catch { /* ignore */ } }
       setDone({ date: canPickDate ? date : '' });
       if (!isTest && typeof window !== 'undefined') {
         window.dataLayer = window.dataLayer || [];
