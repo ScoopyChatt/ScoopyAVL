@@ -285,7 +285,22 @@ const QuoteForm = ({ source = 'scoopyavl.com/quote' }) => {
   const onSubmit = async (values) => {
     // Service-area gate: reject out-of-area zips before submitting
     if (!SERVICE_AREA[values.serviceZipCode]) {
-      alert("Sorry - Scoopy Doo AVL is not in your service area yet. We currently serve Arden, Fletcher, South, East, West and Downtown Asheville, Fairview, Mills River, Flat Rock and Hendersonville. If you think this is a mistake, please call or text us at 828-844-8060.");
+      // Save the lead anyway so the CRM can send one waitlist text and email.
+      if (!(honeypotRef.current && honeypotRef.current.value)) {
+        fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            full_name: values.name, email: values.email, phone: values.phone,
+            service_zip: values.serviceZipCode, service_type: values.serviceType,
+            number_of_dogs: parseInt(values.numberOfDogs, 10), lead_stage: 'Out of Area',
+            in_service_area: false, company_website: '', source,
+            page_url: typeof window !== 'undefined' ? window.location.href : '',
+            submitted_at: new Date().toISOString(),
+          }),
+        }).catch(() => {});
+      }
+      alert("Sorry - Scoopy Doo AVL is not in your service area yet. We currently serve Arden, Fletcher, South, East, West and Downtown Asheville, Fairview, Mills River, Flat Rock and Hendersonville. We've added you to our waitlist and will text you if that changes. If you think this is a mistake, please call or text us at 828-844-8060.");
       return;
     }
     // Honeypot: real people never fill this. If it has a value, drop silently.
