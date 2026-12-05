@@ -171,7 +171,7 @@ const BookPage = () => {
   useEffect(() => { if (date && !allDates.includes(date)) setDate(''); }, [allDates, date]);
 
   const recurring = plan === 'weekly' || plan === 'biweekly' || plan === 'twiceweekly';
-  const price = (Number(lead?.price) || 0) + (recurring && takeAway ? 5 : 0);
+  const price = (Number(lead?.price) || 0) + (takeAway ? 5 : 0);
   const emailOk = EMAIL_RE.test(email.trim());
   const phoneOk = phoneDigits(phone).length === 10;
   const ready = street.trim().length >= 5 && /^\d{5}$/.test(zip) && (!canPickDate || !!date) && emailOk && phoneOk;
@@ -187,7 +187,7 @@ const BookPage = () => {
     try {
       const fields = {
         action: 'book', l: leadId, street: street.trim(), city, zip, start_date: canPickDate ? date : '', notes: notes.trim(),
-        take_away: recurring && takeAway ? 'yes' : 'no',
+        take_away: takeAway ? 'yes' : 'no',
         email: email.trim().toLowerCase(), phone: phoneDigits(phone),
       };
       if (isWeb) {
@@ -331,10 +331,10 @@ const BookPage = () => {
         /^\d{5}$/.test(zip) && <p className="mb-5 rounded-xl bg-muted p-4 text-sm">We&rsquo;ll text you about {zip} to see if it&rsquo;s on our route.</p>
       )}
 
-      {recurring && (
+      {!!plan && (
         <label className="mb-5 flex items-start gap-3 rounded-xl border border-border p-4 cursor-pointer">
           <input type="checkbox" checked={takeAway} onChange={e => setTakeAway(e.target.checked)} className="mt-1 h-5 w-5 accent-primary" />
-          <span><span className="font-medium">Haul the waste away</span> <span className="text-muted-foreground">(+$5 per visit)</span><br /><span className="text-sm text-muted-foreground">Otherwise we bag it and leave it in your trash can.</span></span>
+          <span><span className="font-medium">Haul the waste away</span> <span className="text-muted-foreground">(+$5{recurring ? ' per visit' : ''})</span><br /><span className="text-sm text-muted-foreground">Otherwise we bag it and leave it in your trash can.</span></span>
         </label>
       )}
 
