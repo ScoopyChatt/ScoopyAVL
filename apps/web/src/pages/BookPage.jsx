@@ -12,6 +12,9 @@ import { suggestAddresses, addressDetails } from '@/lib/addressAutocomplete.js';
 // the Zapier "Scoopy Doo AVL - Online booking to Jobber" workflow, which creates the job.
 export const BOOKING_URL = import.meta.env.VITE_BOOKING_WEBHOOK_URL || 'https://hook.us2.make.com/tkqxmslmu9igkgvxxq9gussr2xs329ms';
 
+// Quote-form Make webhook, for the "Ready to Book" record after a web booking.
+const QUOTE_WEBHOOK_URL = import.meta.env.VITE_QUOTE_WEBHOOK_URL || 'https://hook.us2.make.com/qstmqg51xqw9rdqddepjn5fraipn18gg';
+
 const PHONE = '828-844-8060';
 const PHONE_TEL = '+18288448060';
 
@@ -199,7 +202,24 @@ const BookPage = () => {
       const res = await fetch(BOOKING_URL, { method: 'POST', body: new URLSearchParams(fields) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.ok === false) throw new Error('not ok');
-      if (webLead) { try { sessionStorage.removeItem('scoopy_avl_web_lead'); } catch { /* ignore */ } }
+      if (webLead) {
+        // Same "Ready to Book" record the quote form used to send before /book (GHL stage +
+        // lead email). Sent here now, with the street, like scoopychatt.com.
+        const ready = {
+          full_name: [webLead.first_name, webLead.last_name].filter(Boolean).join(' '),
+          email: email.trim().toLowerCase(), phone: phoneDigits(phone),
+          service_zip: zip, service_type: webLead.service_type || '', street_address: street.trim(),
+          number_of_dogs: Number(webLead.dogs) || 1, quoted_price: price, base_price: Number(webLead.price) || 0,
+          takeaway_fee: takeAway ? 5 : 0, service_label: webLead.service_label || '',
+          ready_to_book: true, lead_stage: 'Ready to Book', take_away: takeAway ? 'Yes (+$5/visit)' : 'No',
+          start_date: canPickDate ? date : '', additional_notes: notes.trim(), company_website: '',
+          source: webLead.source || 'scoopyavl.com/quote', submitted_at: new Date().toISOString(),
+          page_url: typeof window !== 'undefined' ? window.location.href : '',
+          event_id: webLead.event_id || '', event_name: 'Lead', fbp: webLead.fbp || '', fbc: webLead.fbc || '',
+        };
+        fetch(QUOTE_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ready) }).catch(() => {});
+        try { sessionStorage.removeItem('scoopy_avl_web_lead'); } catch { /* ignore */ }
+      }
       setDone({ date: canPickDate ? date : '' });
       if (!isTest && typeof window !== 'undefined') {
         window.dataLayer = window.dataLayer || [];
