@@ -174,6 +174,7 @@ const BookPage = () => {
   useEffect(() => { if (date && !allDates.includes(date)) setDate(''); }, [allDates, date]);
 
   const recurring = plan === 'weekly' || plan === 'biweekly' || plan === 'twiceweekly';
+  const freeFirst = plan === 'weekly' || plan === 'twiceweekly';
   const price = (Number(lead?.price) || 0) + (takeAway ? 5 : 0);
   const emailOk = EMAIL_RE.test(email.trim());
   const phoneOk = phoneDigits(phone).length === 10;
@@ -250,7 +251,7 @@ const BookPage = () => {
           <div className="mx-auto my-6 max-w-md rounded-2xl border border-border/60 p-5 text-left">
             <p className="mb-3 font-semibold">What happens next</p>
             <ul className="space-y-3 text-sm">
-              <li>We&rsquo;ll text you your first invoice{recurring ? ' (your first visit is free)' : ''}.</li>
+              <li>We&rsquo;ll text you your first invoice{freeFirst ? ' (your first visit is free)' : ''}.</li>
               <li>You&rsquo;ll get a reminder before your visit and a photo of your closed gate when we&rsquo;re done.</li>
             </ul>
           </div>
@@ -289,8 +290,8 @@ const BookPage = () => {
       <p className="text-muted-foreground mb-2">
         {planText(lead)}{price ? <> &middot; <strong className="text-foreground">${price}</strong>{plan === 'onetime' ? '' : ' per visit'}</> : null}
       </p>
-      {recurring && <p className="mb-6 text-sm font-semibold text-primary">Your first visit is free.</p>}
-      {!recurring && <div className="mb-6" />}
+      {freeFirst && <p className="mb-6 text-sm font-semibold text-primary">Your first visit is free.</p>}
+      {!freeFirst && <div className="mb-6" />}
 
       <label className="block text-sm font-medium mb-1" htmlFor="book-street">Street address</label>
       <div className="relative mb-3" ref={streetBoxRef}>
