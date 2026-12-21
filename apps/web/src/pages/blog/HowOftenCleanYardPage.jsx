@@ -4,11 +4,11 @@ import { Calendar, User, ArrowLeft } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import SEOHead from '@/components/SEOHead.jsx';
-import { CANONICAL_BASE_URL } from '@/config/seoConfig.js';
+import { blogCanonical } from '@/utils/blogCanonical.js';
 
 const HowOftenCleanYard = () => (
   <div className="min-h-screen flex flex-col bg-background">
-    <SEOHead title="How Often Should You Clean Your Yard of Pet Waste? | Scoopy Doo" description="Expert guidance on cleanup frequency based on dog count, yard size, and Asheville's climate. Most experts recommend at least once a week." canonicalUrl={`${CANONICAL_BASE_URL}/blog/how-often-clean-yard`} />
+    <SEOHead title="How Often Should You Clean Your Yard of Pet Waste? | Scoopy Doo" description="Expert guidance on cleanup frequency based on dog count, yard size, and Asheville's climate. Most experts recommend at least once a week." canonicalUrl={blogCanonical('how-often-clean-yard')} />
     <Header />
     <main className="flex-grow py-20">
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

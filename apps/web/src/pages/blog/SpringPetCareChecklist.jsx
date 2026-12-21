@@ -4,11 +4,11 @@ import { Calendar, User, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import SEOHead from '@/components/SEOHead.jsx';
-import { CANONICAL_BASE_URL } from '@/config/seoConfig.js';
+import { blogCanonical } from '@/utils/blogCanonical.js';
 
 const SpringPetCareChecklist = () => (
   <div className="min-h-screen flex flex-col bg-background">
-    <SEOHead title="Spring Pet Care Checklist for Asheville Dog Owners | Scoopy Doo" description="Get your yard spring-ready with this complete checklist for Asheville pet owners. Toxic plants, lawn safety, waste cleanup, and more." canonicalUrl={`${CANONICAL_BASE_URL}/blog/spring-pet-care-checklist`} />
+    <SEOHead title="Spring Pet Care Checklist for Asheville Dog Owners | Scoopy Doo" description="Get your yard spring-ready with this complete checklist for Asheville pet owners. Toxic plants, lawn safety, waste cleanup, and more." canonicalUrl={blogCanonical('spring-pet-care-checklist')} />
     <Header />
     <main className="flex-grow py-20">
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -11,6 +11,7 @@
 var fs = require('fs');
 var path = require('path');
 var helpers = require('./html-helpers.cjs');
+var ORIGINALS = require('../src/data/chattanoogaOriginals.json');
 var DIST = path.join(__dirname, '..', '..', '..', 'dist', 'apps', 'web');
 console.log('[csp] DIST=' + DIST + ' exists=' + fs.existsSync(DIST));
 
@@ -84,7 +85,9 @@ for (var i = 0; i < pages.length; i++) {
     // Start from the route's own inject-seo output so it keeps its JSON-LD and og tags.
     var own = path.join(DIST, p.slug, 'index.html');
     var html = fs.readFileSync(fs.existsSync(own) ? own : fallback, 'utf8');
-    html = helpers.setHead(html, { title: p.title, desc: p.desc, canonical: p.canonical });
+    var copied = p.slug.indexOf('blog/') === 0 && ORIGINALS.slugs.indexOf(p.slug.slice(5)) !== -1;
+    var canonical = copied ? ORIGINALS.base + '/' + p.slug : p.canonical;
+    html = helpers.setHead(html, { title: p.title, desc: p.desc, canonical: canonical });
     html = helpers.setRoot(html, p.body);
     fs.mkdirSync(path.join(DIST, p.slug), { recursive: true });
     fs.writeFileSync(own, html);

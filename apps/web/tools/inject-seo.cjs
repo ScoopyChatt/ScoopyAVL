@@ -9,6 +9,12 @@
 const fs = require('fs');
 const path = require('path');
 const { setRoot, setHead, setJsonLd, importSrc } = require('./html-helpers.cjs');
+const ORIGINALS = require('../src/data/chattanoogaOriginals.json');
+// Posts copied from the Chattanooga site canonicalize to the original there.
+const canonicalFor = (base, route) => {
+  const m = route.match(/^\/blog\/(.+)$/);
+  return m && ORIGINALS.slugs.includes(m[1]) ? ORIGINALS.base + route : base + route;
+};
 
 async function main() {
 const BASE = 'https://www.scoopyavl.com';
@@ -153,7 +159,7 @@ const business = businessSchema();
 let count = 0;
 for (const route in routes) {
   const [title, desc] = routes[route];
-  const canonical = BASE + route;
+  const canonical = canonicalFor(BASE, route);
   let html = setHead(template, { title, desc, canonical });
   html = setJsonLd(html, 'business', business);
   if (bodies[route]) html = setRoot(html, bodies[route]);

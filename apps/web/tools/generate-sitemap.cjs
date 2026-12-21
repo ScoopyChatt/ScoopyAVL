@@ -13,6 +13,7 @@ const path = require('path');
 
 try {
   const { PAGES, SERVICE_AREAS, BLOG_POSTS } = require('./route-manifest.cjs');
+  const ORIGINALS = require('../src/data/chattanoogaOriginals.json');
 
   const BASE = 'https://www.scoopyavl.com';
   const today = new Date().toISOString().split('T')[0];
@@ -46,7 +47,8 @@ try {
       changefreq: CHANGEFREQ[p] || 'monthly',
     })),
     ...SERVICE_AREAS.map((s) => ({ loc: BASE + '/service/' + s, priority: '0.8', changefreq: 'monthly' })),
-    ...BLOG_POSTS.map((s) => ({ loc: BASE + '/blog/' + s, priority: '0.7', changefreq: 'monthly' })),
+    // Posts copied from the Chattanooga site canonicalize there, so they stay out of this sitemap.
+    ...BLOG_POSTS.filter((s) => !ORIGINALS.slugs.includes(s)).map((s) => ({ loc: BASE + '/blog/' + s, priority: '0.7', changefreq: 'monthly' })),
   ];
 
   const seen = new Set();
