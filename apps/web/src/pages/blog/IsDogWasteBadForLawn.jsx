@@ -4,11 +4,11 @@ import { Calendar, User, ArrowLeft } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import SEOHead from '@/components/SEOHead.jsx';
-import { CANONICAL_BASE_URL } from '@/config/seoConfig.js';
+import { blogCanonical } from '@/utils/blogCanonical.js';
 
 const IsDogWasteBadForLawn = () => (
   <div className="min-h-screen flex flex-col bg-background">
-    <SEOHead title="Is Dog Waste Bad for Your Lawn? | Scoopy Doo Asheville" description="Dog waste kills grass, spreads parasites, and introduces toxic bacteria into your soil. Here's the science behind what's happening in your Asheville yard." canonicalUrl={`${CANONICAL_BASE_URL}/blog/is-dog-waste-bad-for-lawn`} />
+    <SEOHead title="Is Dog Waste Bad for Your Lawn? | Scoopy Doo Asheville" description="Dog waste kills grass, spreads parasites, and introduces toxic bacteria into your soil. Here's the science behind what's happening in your Asheville yard." canonicalUrl={blogCanonical('is-dog-waste-bad-for-lawn')} />
     <Header />
     <main className="flex-grow py-20">
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

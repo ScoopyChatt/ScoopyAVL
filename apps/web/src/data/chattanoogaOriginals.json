@@ -1,0 +1,16 @@
+{
+  "_note": "Blog posts copied nearly word for word from the Chattanooga site. Their canonical points at scoopychatt.com, which published them first, and they are left out of this site's sitemap. Remove a slug here only after rewriting that post for Asheville.",
+  "base": "https://www.scoopychatt.com",
+  "slugs": [
+    "professional-waste-removal-benefits",
+    "seasonal-pet-care-tips",
+    "health-benefits-yard-cleanup",
+    "diy-vs-professional",
+    "lawn-health-and-pet-waste",
+    "health-risks-of-pet-waste",
+    "pet-waste-management-guide",
+    "how-often-clean-yard",
+    "is-dog-waste-bad-for-lawn",
+    "spring-pet-care-checklist"
+  ]
+}

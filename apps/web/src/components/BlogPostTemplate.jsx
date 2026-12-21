@@ -3,10 +3,11 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
-import { getCanonicalUrl, generateArticleSchema } from '@/utils/seoHelpers.js';
+import { generateArticleSchema } from '@/utils/seoHelpers.js';
+import { blogCanonical } from '@/utils/blogCanonical.js';
 
 const BlogPostTemplate = ({ title, description, slug, author, datePublished, image, content }) => {
-  const url = getCanonicalUrl(`/blog/${slug}`);
+  const url = blogCanonical(slug);
   const articleSchema = generateArticleSchema(title, description, author, datePublished, image, url);
   const defaultImage = image || "https://horizons-cdn.hostinger.com/d0188638-a120-4cbd-8c61-d1420711a271/8088ef4935a7739f1747caefac1fdcc6.jpg";
 
