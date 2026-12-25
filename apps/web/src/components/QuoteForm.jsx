@@ -22,13 +22,14 @@ const PHONE = '828-844-8060';
 const PHONE_TEL = '+18288448060';
 
 // Tony's service area (Dec 1, 2026): within about 15-20 miles / 25 minutes of Arden
-// (8 Loop Rd, 28704). Keep in step with src/lib/routeDays.js, the Zapier booking
+// (8 Loop Rd, 28704), plus 28804 and 28787 (Tony, Dec 24, 2026). Keep in step with src/lib/routeDays.js, the Zapier booking
 // workflow and the Make Meta-lead scenario. Service days are Tuesday and Friday.
 const SERVICE_AREA = {
   '28704': { area: 'Arden', day: null },
   '28732': { area: 'Fletcher', day: null },
   '28803': { area: 'South Asheville / Biltmore Forest', day: null },
   '28801': { area: 'Downtown Asheville', day: null },
+  '28804': { area: 'North Asheville', day: null },
   '28805': { area: 'East Asheville', day: null },
   '28806': { area: 'West Asheville', day: null },
   '28730': { area: 'Fairview', day: null },
@@ -38,6 +39,7 @@ const SERVICE_AREA = {
   '28731': { area: 'Flat Rock', day: null },
   '28791': { area: 'Hendersonville', day: null },
   '28792': { area: 'Hendersonville', day: null },
+  '28787': { area: 'Weaverville', day: null },
 };
 
 // Map a service zip to the city Google will append to a formatted address.
@@ -347,7 +349,7 @@ const QuoteForm = ({ source = 'scoopyavl.com/quote' }) => {
           }),
         }).catch(() => {});
       }
-      alert("Sorry - Scoopy Doo AVL is not in your service area yet. We currently serve Arden, Fletcher, South, East, West and Downtown Asheville, Fairview, Mills River, Flat Rock and Hendersonville. We've added you to our waitlist and will text you if that changes. If you think this is a mistake, please call or text us at " + PHONE + '.');
+      alert("Sorry - Scoopy Doo AVL is not in your service area yet. We currently serve Arden, Fletcher, North, South, East, West and Downtown Asheville, Weaverville, Fairview, Mills River, Flat Rock and Hendersonville. We've added you to our waitlist and will text you if that changes. If you think this is a mistake, please call or text us at " + PHONE + '.');
       return;
     }
     // Honeypot: real people never fill this. If it has a value, drop silently.

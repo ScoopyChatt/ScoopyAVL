@@ -5,6 +5,7 @@
 // customers get Tuesday and Friday, and can start on either.
 export const SERVICE_ZIPS = [
   '28704', '28732', '28803', '28801', '28805', '28806', '28730', '28759', '28758', '28742', '28731', '28791', '28792',
+  '28804', '28787',
 ];
 export const SERVICE_DAYS = ['TU', 'FR'];
 
