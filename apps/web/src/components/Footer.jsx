@@ -2,6 +2,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, Globe, Facebook, Instagram } from 'lucide-react';
+import { PET_WASTE_PROS_PROFILE } from '@/data/business.js';
 
 // Town pages and blog posts otherwise link only to the main menu. These blocks give
 // each one links to its neighbours (town pages) and to related reading (blog posts),
@@ -162,6 +163,12 @@ const Footer = () => {
               <li className="flex items-start">
                 <Clock className="w-5 h-5 text-primary mr-3 flex-shrink-0 mt-0.5" />
                 <span className="text-sm">24/7 online booking always available</span>
+              </li>
+              <li className="flex items-start">
+                <a href={PET_WASTE_PROS_PROFILE} target="_blank" rel="nofollow noopener noreferrer" className="flex items-center hover:text-primary transition-colors text-sm">
+                  <Globe className="w-5 h-5 text-primary mr-3 flex-shrink-0" aria-hidden="true" />
+                  <span>Scoopy Doo on Find Pet Waste Pros</span>
+                </a>
               </li>
             </ul>
           </div>
