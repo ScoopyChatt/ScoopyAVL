@@ -7,6 +7,8 @@
 
 export const SITE_URL = 'https://www.scoopyavl.com';
 
+export const PET_WASTE_PROS_PROFILE = 'https://findpetwastepros.com/pros/scoopy-doo-asheville/';
+
 export const BUSINESS = {
   name: 'Scoopy Doo AVL',
   phone: '828-844-8060',
@@ -20,6 +22,7 @@ export const BUSINESS = {
     'https://www.facebook.com/profile.php?id=61578292444117',
     'https://www.instagram.com/scoopyavl/',
     'https://share.google/qZ8AFwG3qiRu6lvwi',
+    PET_WASTE_PROS_PROFILE,
   ],
 };
 
