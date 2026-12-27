@@ -174,7 +174,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="pt-8 pb-16 md:pb-0 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-slate-500">
             &copy; {currentYear} Scoopy Doo LLC. All rights reserved.
           </p>
@@ -182,7 +182,7 @@ const Footer = () => {
             href={PET_WASTE_PROS_PROFILE}
             target="_blank"
             rel="nofollow noopener noreferrer"
-            className="block w-52 max-w-full shrink-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="order-first lg:order-none block w-52 max-w-full shrink-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             <img
               src="/find-pet-waste-pros.svg"
