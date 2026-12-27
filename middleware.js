@@ -102,6 +102,7 @@ const known = new Set([
 //
 // Keep in sync with apps/web/public/; verify-routes.cjs diffs the two and warns.
 const STATIC_FILES = new Set([
+  '/find-pet-waste-pros.svg',
   '/happy-customers.jpg',
   '/hero-asheville-1.jpeg',
   '/hero-asheville-2.jpeg',
