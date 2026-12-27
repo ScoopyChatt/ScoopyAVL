@@ -7,6 +7,7 @@ import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import { Button } from '@/components/ui/button';
 import { getCanonicalUrl } from '@/utils/seoHelpers.js';
+import { PET_WASTE_PROS_PROFILE } from '@/data/business.js';
 
 const AboutPage = () => {
   const canonicalUrl = getCanonicalUrl('/about');
@@ -75,6 +76,19 @@ const AboutPage = () => {
                 <Button asChild size="lg" className="rounded-xl px-8 font-bold">
                   <Link to="/quote">Get Your Free Quote</Link>
                 </Button>
+                <a
+                  href={PET_WASTE_PROS_PROFILE}
+                  className="mt-6 block w-fit max-w-full rounded-xl transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  <img
+                    src="/find-pet-waste-pros.svg"
+                    alt="Scoopy Doo Asheville listing on Find Pet Waste Pros"
+                    width="260"
+                    height="72"
+                    loading="lazy"
+                    className="h-auto w-52 max-w-full"
+                  />
+                </a>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="space-y-4">
                 {/* Team photo — Asheville mural */}
