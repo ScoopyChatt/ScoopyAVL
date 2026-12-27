@@ -178,6 +178,21 @@ const Footer = () => {
           <p className="text-sm text-slate-500">
             &copy; {currentYear} Scoopy Doo LLC. All rights reserved.
           </p>
+          <a
+            href={PET_WASTE_PROS_PROFILE}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            className="block w-52 max-w-full shrink-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <img
+              src="/find-pet-waste-pros.svg"
+              alt="Scoopy Doo Asheville listing on Find Pet Waste Pros"
+              width="260"
+              height="72"
+              loading="lazy"
+              className="h-auto w-full"
+            />
+          </a>
           <div className="flex space-x-4 text-sm text-slate-500">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>
